@@ -1,0 +1,1821 @@
+cat > /mnt/user-data/outputs/index.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Club #360 Fitness Studio — Anna Nagar West, Chennai</title>
+  <meta name="description" content="Club #360 Fitness Studio in Anna Nagar West, Chennai. Conventional gym with CrossFit, Mixed Martial Arts and Taekwondo. 4.8★ rated, affordable, expert trainers." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ══════════════════════════════════════
+       TOKENS
+    ══════════════════════════════════════ */
+    :root {
+      --ink:      #0A0A0A;
+      --steel:    #1C1C1C;
+      --smoke:    #333333;
+      --fog:      #555555;
+      --ash:      #888888;
+      --silk:     #EDEBE4;
+      --white:    #FFFFFF;
+      --amber:    #F0A500;
+      --amber-d:  #CC8A00;
+      --amber-l:  #FFB822;
+      --red:      #B83232;
+
+      --display:  'Oswald', sans-serif;
+      --body:     'DM Sans', sans-serif;
+      --mono:     'DM Mono', monospace;
+
+      --gap-xs: 8px;
+      --gap-s:  16px;
+      --gap-m:  32px;
+      --gap-l:  64px;
+      --gap-xl: 96px;
+
+      --r: 3px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ══════════════════════════════════════
+       RESET + BASE
+    ══════════════════════════════════════ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      background: var(--ink);
+      color: var(--silk);
+      font-family: var(--body);
+      font-weight: 400;
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    img { display: block; max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    ul { list-style: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; }
+
+    /* ══════════════════════════════════════
+       SCROLLBAR
+    ══════════════════════════════════════ */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--ink); }
+    ::-webkit-scrollbar-thumb { background: var(--smoke); border-radius: 3px; }
+
+    /* ══════════════════════════════════════
+       TYPOGRAPHY SCALE
+    ══════════════════════════════════════ */
+    .t-label {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 500;
+    }
+    .t-hero {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(52px, 9vw, 118px);
+      line-height: 0.93;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+    .t-section {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(32px, 5vw, 56px);
+      line-height: 0.95;
+      text-transform: uppercase;
+      letter-spacing: -0.01em;
+      color: var(--white);
+    }
+    .t-card {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: clamp(18px, 2.2vw, 24px);
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--white);
+    }
+    .t-body {
+      font-size: clamp(14px, 1.5vw, 16px);
+      line-height: 1.75;
+      color: rgba(237,235,228,0.62);
+      font-weight: 300;
+    }
+
+    /* ══════════════════════════════════════
+       LAYOUT HELPERS
+    ══════════════════════════════════════ */
+    .container {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 clamp(20px, 5vw, 72px);
+    }
+    .section-pad {
+      padding-top: clamp(72px, 9vw, 120px);
+      padding-bottom: clamp(72px, 9vw, 120px);
+    }
+    .amber-line {
+      display: block;
+      width: 40px;
+      height: 2px;
+      background: var(--amber);
+      margin-bottom: 14px;
+    }
+
+    /* ══════════════════════════════════════
+       BUTTONS
+    ══════════════════════════════════════ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 14px 32px;
+      border-radius: var(--r);
+      transition: transform 0.2s var(--ease), background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+    .btn-amber {
+      background: var(--amber);
+      color: var(--ink);
+    }
+    .btn-amber:hover { background: var(--amber-l); }
+    .btn-ghost {
+      background: transparent;
+      color: var(--silk);
+      border: 1px solid rgba(237,235,228,0.28);
+    }
+    .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+    /* ══════════════════════════════════════
+       NAV
+    ══════════════════════════════════════ */
+    #nav {
+      position: fixed;
+      inset: 0 0 auto 0;
+      z-index: 1000;
+      padding: 0 clamp(20px, 5vw, 72px);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: rgba(10,10,10,0.0);
+      border-bottom: 1px solid transparent;
+      transition: background 0.35s, border-color 0.35s;
+    }
+    #nav.scrolled {
+      background: rgba(10,10,10,0.92);
+      border-color: rgba(237,235,228,0.07);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+    .nav-logo {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 22px;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--white);
+      line-height: 1;
+    }
+    .nav-logo em {
+      font-style: normal;
+      color: var(--amber);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: clamp(18px, 2.5vw, 36px);
+    }
+    .nav-links a {
+      font-family: var(--display);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(237,235,228,0.7);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--amber); }
+    .nav-links .btn { padding: 9px 22px; font-size: 13px; }
+
+    /* Hamburger */
+    .nav-hamburger {
+      display: none;
+      width: 36px;
+      height: 36px;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      padding: 4px;
+    }
+    .nav-hamburger span {
+      display: block;
+      width: 22px;
+      height: 1.5px;
+      background: var(--silk);
+      transition: transform 0.3s var(--ease), opacity 0.3s;
+      transform-origin: center;
+    }
+    .nav-hamburger.open span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
+    .nav-hamburger.open span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .nav-hamburger.open span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
+
+    /* Mobile drawer */
+    #nav-drawer {
+      position: fixed;
+      inset: 68px 0 0 0;
+      z-index: 999;
+      background: rgba(10,10,10,0.97);
+      display: flex;
+      flex-direction: column;
+      padding: 32px clamp(20px, 6vw, 48px);
+      gap: 2px;
+      transform: translateX(100%);
+      transition: transform 0.4s var(--ease);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+    #nav-drawer.open { transform: translateX(0); }
+    #nav-drawer a {
+      font-family: var(--display);
+      font-size: 28px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: rgba(237,235,228,0.75);
+      padding: 12px 0;
+      border-bottom: 1px solid rgba(237,235,228,0.06);
+      transition: color 0.2s;
+    }
+    #nav-drawer a:hover { color: var(--amber); }
+    #nav-drawer .btn-amber {
+      margin-top: 20px;
+      text-align: center;
+      border-bottom: none;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    @media (max-width: 860px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+
+    /* ══════════════════════════════════════
+       HERO — SIGNATURE ELEMENT: #360 GRID TEXTURE
+    ══════════════════════════════════════ */
+    #hero {
+      position: relative;
+      min-height: 100svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding-bottom: clamp(56px, 7vw, 88px);
+      overflow: hidden;
+      background: var(--ink);
+    }
+
+    /* SVG grid texture — the #360 digits tile across the background */
+    .hero-texture {
+      position: absolute;
+      inset: 0;
+      opacity: 0.06;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .hero-texture svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    /* Gradient overlay: strong at top, fades bottom-left */
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, rgba(10,10,10,0.97) 0%, rgba(10,10,10,0.6) 55%, rgba(10,10,10,0.2) 100%),
+        linear-gradient(to top, rgba(10,10,10,0.9) 0%, transparent 50%);
+      pointer-events: none;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .hero-eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: block;
+      width: 32px;
+      height: 1.5px;
+      background: var(--amber);
+      flex-shrink: 0;
+    }
+
+    .hero-headline { margin-bottom: 24px; }
+    .hero-headline .line-amber { color: var(--amber); display: block; }
+
+    .hero-sub {
+      max-width: 500px;
+      margin-bottom: 36px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 56px;
+    }
+
+    /* Stat strip */
+    .hero-stats {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(24px, 4vw, 56px);
+      padding-top: 36px;
+      border-top: 1px solid rgba(237,235,228,0.1);
+    }
+    .stat-block { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(28px, 4vw, 44px);
+      color: var(--white);
+      line-height: 1;
+    }
+    .stat-num .amber { color: var(--amber); }
+    .stat-lbl {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    /* Scroll hint */
+    .hero-scroll {
+      position: absolute;
+      bottom: clamp(28px, 4vw, 44px);
+      right: clamp(20px, 5vw, 72px);
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ash);
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+    }
+    .hero-scroll::after {
+      content: '';
+      display: block;
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, var(--ash), transparent);
+    }
+
+    /* ══════════════════════════════════════
+       ABOUT
+    ══════════════════════════════════════ */
+    #about { background: var(--steel); }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 96px);
+      align-items: center;
+    }
+    @media (max-width: 768px) { .about-grid { grid-template-columns: 1fr; } }
+
+    .about-visual {
+      position: relative;
+      aspect-ratio: 4/5;
+      background: var(--smoke);
+      border-radius: var(--r);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .about-visual-inner {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: repeating-linear-gradient(
+        -45deg,
+        rgba(240,165,0,0.03) 0px,
+        rgba(240,165,0,0.03) 1px,
+        transparent 1px,
+        transparent 32px
+      );
+    }
+    .about-visual-num {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(96px, 16vw, 180px);
+      color: var(--amber);
+      opacity: 0.18;
+      line-height: 1;
+    }
+    .about-badge {
+      position: absolute;
+      bottom: 24px;
+      right: 24px;
+      background: var(--amber);
+      color: var(--ink);
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 10px 18px;
+      border-radius: var(--r);
+    }
+
+    .about-content .t-section { margin: 12px 0 20px; }
+    .about-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 28px;
+    }
+    .pill {
+      background: rgba(237,235,228,0.06);
+      border: 1px solid rgba(237,235,228,0.12);
+      color: rgba(237,235,228,0.75);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 6px 14px;
+      border-radius: 999px;
+    }
+
+    /* ══════════════════════════════════════
+       SERVICES / CLASSES
+    ══════════════════════════════════════ */
+    #services { background: var(--ink); }
+    .services-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: clamp(36px, 5vw, 64px);
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+    @media (max-width: 900px) { .services-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 540px) { .services-grid { grid-template-columns: 1fr; } }
+
+    .service-card {
+      background: var(--steel);
+      padding: clamp(28px, 3.5vw, 44px) clamp(24px, 3vw, 36px);
+      position: relative;
+      overflow: hidden;
+      transition: background 0.2s;
+      cursor: default;
+    }
+    .service-card:hover { background: #242424; }
+    .service-card::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--amber);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s var(--ease);
+    }
+    .service-card:hover::after { transform: scaleX(1); }
+
+    .service-icon {
+      font-size: 32px;
+      margin-bottom: 18px;
+      line-height: 1;
+    }
+    .service-card .t-card { margin-bottom: 10px; }
+
+    /* Featured card */
+    .service-card.featured {
+      background: var(--amber);
+      grid-row: span 1;
+    }
+    .service-card.featured:hover { background: var(--amber-l); }
+    .service-card.featured .t-card { color: var(--ink); }
+    .service-card.featured .t-body { color: rgba(10,10,10,0.7); }
+    .service-card.featured::after { background: var(--ink); }
+
+    /* ══════════════════════════════════════
+       FACILITIES
+    ══════════════════════════════════════ */
+    #facilities { background: var(--steel); }
+    .facilities-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: clamp(16px, 2.5vw, 28px);
+      margin-top: clamp(36px, 5vw, 56px);
+    }
+    .facility-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: clamp(20px, 2.5vw, 28px);
+      background: rgba(10,10,10,0.4);
+      border: 1px solid rgba(237,235,228,0.06);
+      border-radius: var(--r);
+      transition: border-color 0.2s;
+    }
+    .facility-item:hover { border-color: rgba(240,165,0,0.35); }
+    .facility-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      flex-shrink: 0;
+      margin-top: 8px;
+    }
+    .facility-name {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .facility-desc {
+      font-size: 13px;
+      line-height: 1.6;
+      color: rgba(237,235,228,0.5);
+    }
+
+    /* ══════════════════════════════════════
+       PRICING
+    ══════════════════════════════════════ */
+    #pricing { background: var(--ink); }
+    .pricing-header { margin-bottom: clamp(36px, 5vw, 56px); }
+    .pricing-note {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(240,165,0,0.1);
+      border: 1px solid rgba(240,165,0,0.25);
+      color: var(--amber);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 7px 14px;
+      border-radius: 999px;
+      margin-top: 16px;
+    }
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(12px, 2vw, 24px);
+    }
+    @media (max-width: 820px) { .pricing-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 520px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .price-card {
+      background: var(--steel);
+      border: 1px solid rgba(237,235,228,0.07);
+      border-radius: var(--r);
+      padding: clamp(28px, 3.5vw, 44px) clamp(24px, 3vw, 32px);
+      position: relative;
+      transition: border-color 0.2s, transform 0.2s var(--ease);
+    }
+    .price-card:hover { border-color: rgba(240,165,0,0.3); transform: translateY(-4px); }
+    .price-card.highlighted {
+      border-color: var(--amber);
+      background: linear-gradient(145deg, #1f1c0d 0%, var(--steel) 100%);
+    }
+    .price-best {
+      position: absolute;
+      top: -1px; left: 50%;
+      transform: translateX(-50%);
+      background: var(--amber);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 0 0 var(--r) var(--r);
+    }
+    .price-plan {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ash);
+      margin-bottom: 10px;
+    }
+    .price-amount {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: clamp(36px, 5vw, 52px);
+      color: var(--white);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+    .price-amount .currency { font-size: 0.55em; vertical-align: top; margin-top: 6px; color: var(--ash); }
+    .price-period {
+      font-size: 13px;
+      color: var(--ash);
+      margin-bottom: 24px;
+    }
+    .price-divider {
+      height: 1px;
+      background: rgba(237,235,228,0.07);
+      margin-bottom: 20px;
+    }
+    .price-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+    .price-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 13px;
+      color: rgba(237,235,228,0.65);
+      line-height: 1.5;
+    }
+    .price-feat::before {
+      content: '✓';
+      color: var(--amber);
+      font-weight: 600;
+      flex-shrink: 0;
+      font-size: 13px;
+    }
+    .price-cta {
+      display: block;
+      width: 100%;
+      text-align: center;
+      padding: 13px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 14px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      border-radius: var(--r);
+      transition: background 0.2s, color 0.2s, border-color 0.2s;
+    }
+    .price-cta-outline {
+      border: 1px solid rgba(237,235,228,0.2);
+      color: var(--silk);
+    }
+    .price-cta-outline:hover { border-color: var(--amber); color: var(--amber); }
+    .price-cta-filled {
+      background: var(--amber);
+      color: var(--ink);
+      border: 1px solid var(--amber);
+    }
+    .price-cta-filled:hover { background: var(--amber-l); }
+
+    /* ══════════════════════════════════════
+       TESTIMONIALS — Locker-tag style
+    ══════════════════════════════════════ */
+    #testimonials { background: var(--steel); }
+    .testimonials-header { margin-bottom: clamp(36px, 5vw, 56px); }
+
+    .testi-slider-wrap { overflow: hidden; }
+    .testi-track {
+      display: flex;
+      gap: clamp(14px, 2vw, 24px);
+      transition: transform 0.5s var(--ease);
+    }
+    .testi-card {
+      background: var(--ink);
+      border: 1px solid rgba(237,235,228,0.06);
+      border-radius: var(--r);
+      padding: clamp(24px, 3vw, 36px);
+      flex: 0 0 calc(33.333% - 16px);
+      min-width: 280px;
+    }
+    @media (max-width: 900px) {
+      .testi-card { flex: 0 0 calc(50% - 12px); }
+    }
+    @media (max-width: 600px) {
+      .testi-card { flex: 0 0 calc(100% - 0px); }
+    }
+
+    .testi-stars {
+      display: flex;
+      gap: 3px;
+      margin-bottom: 14px;
+    }
+    .testi-star {
+      width: 14px;
+      height: 14px;
+      background: var(--amber);
+      clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+    }
+
+    .testi-text {
+      font-size: 14px;
+      line-height: 1.75;
+      color: rgba(237,235,228,0.65);
+      font-style: italic;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    /* Locker tag — the signature element for testimonials */
+    .testi-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      border: 1px solid rgba(240,165,0,0.35);
+      border-radius: 2px;
+      padding: 7px 12px;
+      position: relative;
+    }
+    .testi-tag::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: -5px;
+      transform: translateY(-50%);
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--steel);
+      border: 1px solid rgba(240,165,0,0.35);
+    }
+    .testi-author {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--amber);
+      font-weight: 500;
+    }
+    .testi-trainer {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+
+    /* Slider controls */
+    .slider-controls {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 36px;
+    }
+    .slider-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(237,235,228,0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--silk);
+      font-size: 18px;
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .slider-btn:hover { border-color: var(--amber); background: var(--amber); color: var(--ink); }
+
+    .slider-dots {
+      display: flex;
+      gap: 8px;
+    }
+    .slider-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(237,235,228,0.2);
+      transition: background 0.2s, transform 0.2s;
+      cursor: pointer;
+    }
+    .slider-dot.active { background: var(--amber); transform: scale(1.4); }
+
+    .testi-rating {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 8px;
+    }
+    .testi-rating-num {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 44px;
+      color: var(--white);
+      line-height: 1;
+    }
+    .testi-rating-info { display: flex; flex-direction: column; gap: 4px; }
+    .testi-rating-stars { display: flex; gap: 3px; }
+    .testi-rating-label { font-size: 12px; color: var(--ash); }
+
+    /* ══════════════════════════════════════
+       TRAINERS CALLOUT
+    ══════════════════════════════════════ */
+    #trainers { background: var(--ink); }
+    .trainers-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: clamp(12px, 2vw, 20px);
+      margin-top: clamp(36px, 5vw, 56px);
+    }
+    .trainer-card {
+      background: var(--steel);
+      border: 1px solid rgba(237,235,228,0.07);
+      border-radius: var(--r);
+      padding: 24px 20px;
+      text-align: center;
+      transition: border-color 0.2s, transform 0.2s var(--ease);
+    }
+    .trainer-card:hover { border-color: rgba(240,165,0,0.3); transform: translateY(-3px); }
+    .trainer-avatar {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--smoke);
+      margin: 0 auto 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      border: 2px solid rgba(240,165,0,0.3);
+    }
+    .trainer-name {
+      font-family: var(--display);
+      font-weight: 700;
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      margin-bottom: 4px;
+    }
+    .trainer-spec {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--amber);
+    }
+
+    /* ══════════════════════════════════════
+       CONTACT & LOCATION
+    ══════════════════════════════════════ */
+    #contact { background: var(--steel); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(40px, 6vw, 80px);
+      align-items: start;
+    }
+    @media (max-width: 820px) { .contact-grid { grid-template-columns: 1fr; } }
+
+    .contact-info { display: flex; flex-direction: column; gap: 28px; }
+    .contact-item { display: flex; gap: 16px; align-items: flex-start; }
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+      background: rgba(240,165,0,0.1);
+      border: 1px solid rgba(240,165,0,0.2);
+      border-radius: var(--r);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+      margin-top: 2px;
+    }
+    .contact-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .contact-val {
+      font-size: 15px;
+      color: rgba(237,235,228,0.75);
+      line-height: 1.55;
+    }
+    .contact-val a { color: inherit; transition: color 0.2s; }
+    .contact-val a:hover { color: var(--amber); }
+
+    .hours-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      margin-top: 6px;
+    }
+    .hours-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(237,235,228,0.07);
+      font-size: 14px;
+    }
+    .hours-row:last-child { border-bottom: none; }
+    .hours-day { color: rgba(237,235,228,0.5); }
+    .hours-time { color: var(--white); font-weight: 500; }
+
+    /* Enquiry form */
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    @media (max-width: 440px) { .form-row { grid-template-columns: 1fr; } }
+
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ash);
+    }
+    .form-control {
+      background: rgba(10,10,10,0.6);
+      border: 1px solid rgba(237,235,228,0.1);
+      color: var(--silk);
+      font-family: var(--body);
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: var(--r);
+      outline: none;
+      transition: border-color 0.2s;
+      width: 100%;
+    }
+    .form-control::placeholder { color: rgba(237,235,228,0.25); }
+    .form-control:focus { border-color: var(--amber); }
+    select.form-control { appearance: none; cursor: pointer; }
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 15px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--amber);
+      color: var(--ink);
+      border-radius: var(--r);
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.2s var(--ease);
+      margin-top: 6px;
+    }
+    .form-submit:hover { background: var(--amber-l); transform: translateY(-2px); }
+
+    .form-success-msg {
+      display: none;
+      padding: 20px;
+      background: rgba(240,165,0,0.08);
+      border: 1px solid rgba(240,165,0,0.25);
+      border-radius: var(--r);
+      font-family: var(--display);
+      font-size: 18px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--amber);
+      text-align: center;
+    }
+
+    /* ══════════════════════════════════════
+       FOOTER
+    ══════════════════════════════════════ */
+    footer {
+      background: var(--ink);
+      border-top: 1px solid rgba(237,235,228,0.07);
+      padding: clamp(36px, 5vw, 56px) clamp(20px, 5vw, 72px);
+    }
+    .footer-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .footer-logo { font-family: var(--display); font-weight: 700; font-size: 20px; text-transform: uppercase; color: var(--white); }
+    .footer-logo em { font-style: normal; color: var(--amber); }
+    .footer-copy { font-size: 13px; color: var(--ash); }
+    .footer-social { display: flex; gap: 12px; }
+    .social-btn {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(237,235,228,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      color: rgba(237,235,228,0.6);
+      transition: border-color 0.2s, background 0.2s, color 0.2s;
+    }
+    .social-btn:hover { border-color: var(--amber); background: var(--amber); color: var(--ink); }
+
+    /* ══════════════════════════════════════
+       FLOATING CTA
+    ══════════════════════════════════════ */
+    .float-wa {
+      position: fixed;
+      bottom: 24px;
+      right: 22px;
+      z-index: 500;
+      width: 52px; height: 52px;
+      background: #25D366;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 24px;
+      box-shadow: 0 4px 22px rgba(37,211,102,0.32);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s;
+    }
+    .float-wa:hover { transform: scale(1.1); box-shadow: 0 6px 32px rgba(37,211,102,0.5); }
+
+    /* ══════════════════════════════════════
+       SCROLL REVEAL
+    ══════════════════════════════════════ */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s var(--ease), transform 0.6s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      * { animation: none !important; transition: none !important; }
+    }
+
+    /* ══════════════════════════════════════
+       UTILITY
+    ══════════════════════════════════════ */
+    .sr-only {
+      position: absolute; width: 1px; height: 1px;
+      padding: 0; margin: -1px; overflow: hidden;
+      clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ════════════════ NAV ════════════════ -->
+  <nav id="nav" role="navigation" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">Club <em>#360</em></a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#services">Training</a></li>
+      <li><a href="#facilities">Facilities</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+      <li><a href="#testimonials">Reviews</a></li>
+      <li><a href="#contact" class="btn btn-amber" style="padding:9px 22px;font-size:13px;">Join Now</a></li>
+    </ul>
+    <button class="nav-hamburger" id="ham-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-drawer">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div id="nav-drawer" role="dialog" aria-label="Mobile navigation" aria-modal="true">
+    <a href="#about" class="drawer-link">About</a>
+    <a href="#services" class="drawer-link">Training</a>
+    <a href="#facilities" class="drawer-link">Facilities</a>
+    <a href="#pricing" class="drawer-link">Pricing</a>
+    <a href="#testimonials" class="drawer-link">Reviews</a>
+    <a href="#contact" class="drawer-link btn btn-amber">Join Now</a>
+  </div>
+
+  <!-- ════════════════ HERO ════════════════ -->
+  <section id="hero" aria-label="Hero">
+
+    <!-- Signature texture: #360 tiled diagonally -->
+    <div class="hero-texture" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="100%" height="100%">
+        <defs>
+          <pattern id="p360" x="0" y="0" width="200" height="140" patternUnits="userSpaceOnUse" patternTransform="rotate(-18)">
+            <text x="10" y="90" font-family="'Oswald',sans-serif" font-size="72" font-weight="700" fill="#F0A500" letter-spacing="-2">#360</text>
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#p360)"/>
+      </svg>
+    </div>
+
+    <div class="hero-overlay" aria-hidden="true"></div>
+
+    <div class="container hero-inner">
+      <div class="hero-eyebrow">
+        <span class="t-label">Anna Nagar West · Chennai</span>
+      </div>
+
+      <h1 class="t-hero hero-headline">
+        Total<br>
+        <span class="line-amber">Fitness.</span><br>
+        Zero<br>Compromise.
+      </h1>
+
+      <p class="t-body hero-sub">
+        Gym, CrossFit, Mixed Martial Arts, and Taekwondo — under one roof.
+        Expert trainers. Affordable plans. Real results.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#contact" class="btn btn-amber">Start Training</a>
+        <a href="#services" class="btn btn-ghost">Explore Classes</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat-block">
+          <div class="stat-num">4.8<span class="amber">★</span></div>
+          <div class="stat-lbl">Google Rating</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">591<span class="amber">+</span></div>
+          <div class="stat-lbl">Verified Reviews</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">4<span class="amber">+</span></div>
+          <div class="stat-lbl">Disciplines</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-num">5:30<span class="amber">am</span></div>
+          <div class="stat-lbl">Opens Every Day</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll" aria-hidden="true">Scroll Down</div>
+  </section>
+
+  <!-- ════════════════ ABOUT ════════════════ -->
+  <section id="about" class="section-pad">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-visual reveal">
+          <div class="about-visual-inner">
+            <div class="about-visual-num">#360</div>
+          </div>
+          <div class="about-badge">Est. Anna Nagar</div>
+        </div>
+
+        <div class="about-content">
+          <div class="reveal">
+            <span class="amber-line"></span>
+            <span class="t-label">About the Studio</span>
+          </div>
+          <h2 class="t-section reveal reveal-delay-1">More Than<br>a Gym.</h2>
+          <p class="t-body reveal reveal-delay-1" style="margin-bottom:16px;">
+            Club #360 Fitness Studio in Anna Nagar West is a complete fitness ecosystem — built for beginners, competitive athletes, and everyone in between. We combine conventional strength training with CrossFit, Mixed Martial Arts, and Taekwondo to give you a 360° approach to health.
+          </p>
+          <p class="t-body reveal reveal-delay-2">
+            Our trainers are qualified, attentive, and genuinely invested in your progress. Every member gets a personalised workout schedule and diet plan built around their specific body and goals — not a one-size-fits-all programme. Rated 4.8★ on Justdial with 591+ reviews, we're recognised as one of the best fitness studios in Anna Nagar.
+          </p>
+          <div class="about-pills reveal reveal-delay-3">
+            <span class="pill">Personalised Plans</span>
+            <span class="pill">Expert Trainers</span>
+            <span class="pill">Clean &amp; Hygienic</span>
+            <span class="pill">Affordable Rates</span>
+            <span class="pill">Separate PT Studio</span>
+            <span class="pill">Diet &amp; Nutrition</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ SERVICES ════════════════ -->
+  <section id="services" class="section-pad">
+    <div class="container">
+      <div class="services-header">
+        <div>
+          <span class="amber-line"></span>
+          <span class="t-label reveal">Training Disciplines</span>
+          <h2 class="t-section reveal" style="margin-top:10px;">Train Every<br>Dimension.</h2>
+        </div>
+        <p class="t-body reveal" style="max-width:340px;">
+          Whether your goal is fat loss, muscle gain, self-defence, or competitive sport — there's a programme for you at Club #360.
+        </p>
+      </div>
+
+      <div class="services-grid">
+        <div class="service-card reveal">
+          <div class="service-icon">🏋️</div>
+          <div class="t-card">Conventional Gym</div>
+          <p class="t-body">Full range of free weights, machines, and cardio equipment for strength, hypertrophy, and general fitness. Personalised workout schedules provided for every member.</p>
+        </div>
+        <div class="service-card featured reveal reveal-delay-1">
+          <div class="service-icon">⚡</div>
+          <div class="t-card">CrossFit</div>
+          <p class="t-body" style="color:rgba(10,10,10,0.65);">High-intensity functional training that builds endurance, power, and mental toughness. Sessions change daily — no two workouts are the same.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🥊</div>
+          <div class="t-card">Mixed Martial Arts</div>
+          <p class="t-body">Learn striking, grappling, and real self-defence under certified coaches. Builds confidence, discipline, and total-body conditioning simultaneously.</p>
+        </div>
+        <div class="service-card reveal">
+          <div class="service-icon">🥋</div>
+          <div class="t-card">Taekwondo</div>
+          <p class="t-body">Structured belt programmes for all ages and skill levels. Develops speed, flexibility, and focus alongside powerful kicking techniques.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-1">
+          <div class="service-icon">👤</div>
+          <div class="t-card">Personal Training</div>
+          <p class="t-body">One-on-one sessions in a dedicated personal training studio. Coaches like Mr. Nagaraj, Mr. Raja, and Ms. Bhuvana deliver programmes tailored to your exact goals.</p>
+        </div>
+        <div class="service-card reveal reveal-delay-2">
+          <div class="service-icon">🥗</div>
+          <div class="t-card">Diet &amp; Nutrition</div>
+          <p class="t-body">All trainers hold certifications in nutrition. Get a customised diet plan that complements your training — because what you eat is half the transformation.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FACILITIES ════════════════ -->
+  <section id="facilities" class="section-pad">
+    <div class="container">
+      <div class="reveal">
+        <span class="amber-line"></span>
+        <span class="t-label">Facilities</span>
+        <h2 class="t-section" style="margin-top:10px;margin-bottom:12px;">Everything You<br>Need. Here.</h2>
+        <p class="t-body" style="max-width:520px;">State-of-the-art equipment, meticulously maintained and sanitised every day. A facility that respects your time and your standards.</p>
+      </div>
+      <div class="facilities-list">
+        <div class="facility-item reveal">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">Free Weights &amp; Machines</div>
+            <div class="facility-desc">Full range of dumbbells, barbells, cable machines, and resistance equipment in excellent condition.</div>
+          </div>
+        </div>
+        <div class="facility-item reveal reveal-delay-1">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">CrossFit Rig</div>
+            <div class="facility-desc">Dedicated CrossFit zone with pull-up rigs, kettlebells, battle ropes, plyo boxes, and rowing machines.</div>
+          </div>
+        </div>
+        <div class="facility-item reveal reveal-delay-2">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">Personal Training Studio</div>
+            <div class="facility-desc">A separate, private space for focused one-on-one sessions — no distractions, maximum attention.</div>
+          </div>
+        </div>
+        <div class="facility-item reveal">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">Cardio Zone</div>
+            <div class="facility-desc">Treadmills, ellipticals, stationary bikes, and stair climbers for warm-up, HIIT, and recovery work.</div>
+          </div>
+        </div>
+        <div class="facility-item reveal reveal-delay-1">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">Combat &amp; Martial Arts Area</div>
+            <div class="facility-desc">Matted floor with heavy bags, speed bags, and equipment for MMA and Taekwondo training.</div>
+          </div>
+        </div>
+        <div class="facility-item reveal reveal-delay-2">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">Changing Rooms &amp; Lockers</div>
+            <div class="facility-desc">Separate, secure locker rooms for men and women kept hygienic at all times.</div>
+          </div>
+        </div>
+        <div class="facility-item reveal">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">Spacious Training Floor</div>
+            <div class="facility-desc">Large, open gym floor with excellent ventilation — no cramped corners, no waiting for equipment.</div>
+          </div>
+        </div>
+        <div class="facility-item reveal reveal-delay-1">
+          <div class="facility-dot"></div>
+          <div>
+            <div class="facility-name">Daily Sanitisation</div>
+            <div class="facility-desc">Dedicated cleaning staff ensure every piece of equipment is sanitised and floors are spotless throughout the day.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ PRICING ════════════════ -->
+  <section id="pricing" class="section-pad">
+    <div class="container">
+      <div class="pricing-header reveal">
+        <span class="amber-line"></span>
+        <span class="t-label">Membership Plans</span>
+        <h2 class="t-section" style="margin-top:10px;">Premium Fitness.<br>Honest Prices.</h2>
+        <div class="pricing-note">
+          <span>★</span> Rated most affordable gym in Anna Nagar West by members
+        </div>
+      </div>
+      <div class="pricing-grid">
+        <div class="price-card reveal">
+          <div class="price-plan">Monthly</div>
+          <div class="price-amount"><span class="currency">₹</span>1,299<span style="font-size:0.4em;color:var(--ash)">*</span></div>
+          <div class="price-period">per month</div>
+          <div class="price-divider"></div>
+          <div class="price-features">
+            <div class="price-feat">Full gym floor access</div>
+            <div class="price-feat">Personalised workout plan</div>
+            <div class="price-feat">Basic diet guidance</div>
+            <div class="price-feat">Locker room access</div>
+          </div>
+          <a href="#contact" class="price-cta price-cta-outline">Enquire</a>
+        </div>
+        <div class="price-card highlighted reveal reveal-delay-1">
+          <div class="price-best">Most Popular</div>
+          <div class="price-plan">Quarterly</div>
+          <div class="price-amount"><span class="currency">₹</span>3,299<span style="font-size:0.4em;color:var(--ash)">*</span></div>
+          <div class="price-period">per 3 months</div>
+          <div class="price-divider"></div>
+          <div class="price-features">
+            <div class="price-feat">Everything in Monthly</div>
+            <div class="price-feat">Customised diet plan</div>
+            <div class="price-feat">Progress tracking</div>
+            <div class="price-feat">Access to group classes</div>
+          </div>
+          <a href="#contact" class="price-cta price-cta-filled">Get Started</a>
+        </div>
+        <div class="price-card reveal reveal-delay-2">
+          <div class="price-plan">Annual</div>
+          <div class="price-amount"><span class="currency">₹</span>9,999<span style="font-size:0.4em;color:var(--ash)">*</span></div>
+          <div class="price-period">per year · best value</div>
+          <div class="price-divider"></div>
+          <div class="price-features">
+            <div class="price-feat">Everything in Quarterly</div>
+            <div class="price-feat">Monthly plan revisions</div>
+            <div class="price-feat">Priority trainer booking</div>
+            <div class="price-feat">Dedicated nutrition support</div>
+          </div>
+          <a href="#contact" class="price-cta price-cta-outline">Enquire</a>
+        </div>
+      </div>
+      <p class="t-body reveal" style="margin-top:20px;font-size:13px;color:var(--ash);">
+        * Indicative pricing — contact us for exact current rates. Separate pricing applies for Personal Training, MMA, and Taekwondo programmes.
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════ TESTIMONIALS ════════════════ -->
+  <section id="testimonials" class="section-pad">
+    <div class="container">
+      <div class="testimonials-header">
+        <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:20px;">
+          <div class="reveal">
+            <span class="amber-line"></span>
+            <span class="t-label">Member Reviews</span>
+            <h2 class="t-section" style="margin-top:10px;">What Members<br>Say.</h2>
+          </div>
+          <div class="testi-rating reveal">
+            <div class="testi-rating-num">4.8</div>
+            <div class="testi-rating-info">
+              <div class="testi-rating-stars">
+                <div class="testi-star"></div><div class="testi-star"></div>
+                <div class="testi-star"></div><div class="testi-star"></div>
+                <div class="testi-star"></div>
+              </div>
+              <div class="testi-rating-label">591+ reviews on Justdial</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-slider-wrap reveal">
+        <div class="testi-track" id="testi-track">
+
+          <div class="testi-card">
+            <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+            <p class="testi-text">"Joining this gym is the best decision I have made. Trainer Nagaraj is a great trainer — I reduced 6 kgs in 40 days with his professional training, good diet plan and CrossFit exercises."</p>
+            <div class="testi-tag">
+              <div>
+                <div class="testi-author">Verified Member</div>
+                <div class="testi-trainer">Trainer: Nagaraj</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+            <p class="testi-text">"By far the best facility around Anna Nagar. From the management to the trainers, by far the nicest and most knowledgeable staff in the business. They give each client a workout schedule based on their requirements — which we don't see in many gyms."</p>
+            <div class="testi-tag">
+              <div>
+                <div class="testi-author">S. Ramesh</div>
+                <div class="testi-trainer">Trainer: Raja</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+            <p class="testi-text">"Club #360 proved me wrong about returning to the gym post-Covid. All the staff are very friendly and approachable. Trainer Nagaraj especially takes a lot of effort in managing and giving proper guidance."</p>
+            <div class="testi-tag">
+              <div>
+                <div class="testi-author">Suresh K.</div>
+                <div class="testi-trainer">Trainer: Nagaraj</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+            <p class="testi-text">"Highly recommend Club #360 and Coach Bhuvana to anyone getting started on their fitness journey. She is very professional, friendly, and has extensive knowledge of nutritional diets. I feel the difference after every session."</p>
+            <div class="testi-tag">
+              <div>
+                <div class="testi-author">Krithika R.</div>
+                <div class="testi-trainer">Trainer: Bhuvana</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+            <p class="testi-text">"Two months in and I've been able to reduce 7 kgs with the guidance and motivation of Mr. Srinivasan. The gym has great facilities, a separate personal training studio for focused attention. Highly recommend."</p>
+            <div class="testi-tag">
+              <div>
+                <div class="testi-author">Aditya N.</div>
+                <div class="testi-trainer">Trainer: Srinivasan (Mr. India)</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="testi-card">
+            <div class="testi-stars"><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div><div class="testi-star"></div></div>
+            <p class="testi-text">"The most economical fitness studio in Anna Nagar — and the best one. Fees are much cheaper than anywhere else in the area. Coach Noor is very disciplined and has helped me lose 6 kgs in one month."</p>
+            <div class="testi-tag">
+              <div>
+                <div class="testi-author">Verified Member</div>
+                <div class="testi-trainer">Trainer: Noor Begam</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="slider-controls reveal">
+        <button class="slider-btn" id="prev-btn" aria-label="Previous reviews">&#8592;</button>
+        <div class="slider-dots" id="slider-dots"></div>
+        <button class="slider-btn" id="next-btn" aria-label="Next reviews">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ TRAINERS ════════════════ -->
+  <section id="trainers" class="section-pad">
+    <div class="container">
+      <div class="reveal">
+        <span class="amber-line"></span>
+        <span class="t-label">Meet the Team</span>
+        <h2 class="t-section" style="margin-top:10px;margin-bottom:12px;">Trainers Who<br>Deliver Results.</h2>
+        <p class="t-body" style="max-width:540px;">Every trainer at Club #360 is certified in their discipline and holds a qualification in diet and nutrition — so your programme covers both training and eating right.</p>
+      </div>
+      <div class="trainers-grid">
+        <div class="trainer-card reveal">
+          <div class="trainer-avatar">💪</div>
+          <div class="trainer-name">Nagaraj</div>
+          <div class="trainer-spec">Strength · CrossFit · Nutrition</div>
+        </div>
+        <div class="trainer-card reveal reveal-delay-1">
+          <div class="trainer-avatar">🥊</div>
+          <div class="trainer-name">Raja</div>
+          <div class="trainer-spec">Strength · Body Transformation</div>
+        </div>
+        <div class="trainer-card reveal reveal-delay-2">
+          <div class="trainer-avatar">🏅</div>
+          <div class="trainer-name">Srinivasan</div>
+          <div class="trainer-spec">Mr. India · Personal Training</div>
+        </div>
+        <div class="trainer-card reveal reveal-delay-3">
+          <div class="trainer-avatar">🌟</div>
+          <div class="trainer-name">Mani</div>
+          <div class="trainer-spec">General Fitness · CrossFit</div>
+        </div>
+        <div class="trainer-card reveal">
+          <div class="trainer-avatar">🥗</div>
+          <div class="trainer-name">Bhuvana</div>
+          <div class="trainer-spec">Women's Fitness · Nutrition</div>
+        </div>
+        <div class="trainer-card reveal reveal-delay-1">
+          <div class="trainer-avatar">🎯</div>
+          <div class="trainer-name">Noor Begam</div>
+          <div class="trainer-spec">Weight Loss · Nutrition</div>
+        </div>
+        <div class="trainer-card reveal reveal-delay-2">
+          <div class="trainer-avatar">⚡</div>
+          <div class="trainer-name">Harish</div>
+          <div class="trainer-spec">Cardio · Weight Training</div>
+        </div>
+        <div class="trainer-card reveal reveal-delay-3">
+          <div class="trainer-avatar">🎖️</div>
+          <div class="trainer-name">Dinakar</div>
+          <div class="trainer-spec">Senior Trainer · Transformation</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ CONTACT ════════════════ -->
+  <section id="contact" class="section-pad">
+    <div class="container">
+      <div class="reveal" style="margin-bottom:clamp(36px,5vw,56px);">
+        <span class="amber-line"></span>
+        <span class="t-label">Get In Touch</span>
+        <h2 class="t-section" style="margin-top:10px;">Come Train<br>With Us.</h2>
+      </div>
+      <div class="contact-grid">
+
+        <!-- Info -->
+        <div class="contact-info reveal">
+          <div class="contact-item">
+            <div class="contact-icon">📍</div>
+            <div>
+              <div class="contact-label">Address</div>
+              <div class="contact-val">
+                F Factor, W-677, E Main Road<br>
+                Anna Nagar West Extension<br>
+                Chennai – 600101, Tamil Nadu<br>
+                <em style="font-style:normal;color:var(--ash);font-size:13px;">Opposite Pioneer Colony</em>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">📞</div>
+            <div>
+              <div class="contact-label">Phone</div>
+              <div class="contact-val">
+                <a href="tel:+914448588585">+91 44 4858 8585</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🔗</div>
+            <div>
+              <div class="contact-label">Social Media</div>
+              <div class="contact-val">
+                <a href="https://www.instagram.com/club360annanagarwest/" target="_blank" rel="noopener">@club360annanagarwest</a><br>
+                <a href="https://www.facebook.com/club360fitness/" target="_blank" rel="noopener">facebook.com/club360fitness</a>
+              </div>
+            </div>
+          </div>
+          <div class="contact-item">
+            <div class="contact-icon">🕐</div>
+            <div>
+              <div class="contact-label">Opening Hours</div>
+              <div class="hours-grid">
+                <div class="hours-row">
+                  <span class="hours-day">Mon – Sat</span>
+                  <span class="hours-time">5:30 AM – 9:00 PM</span>
+                </div>
+                <div class="hours-row">
+                  <span class="hours-day">Sunday</span>
+                  <span class="hours-time">5:30 AM – 9:00 PM</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Enquiry form -->
+        <div class="reveal reveal-delay-1">
+          <form class="contact-form" id="enquiry-form" novalidate>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-name">Your Name</label>
+                <input class="form-control" type="text" id="f-name" name="name" placeholder="e.g. Anitha Kumar" autocomplete="name" required />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-phone">Phone Number</label>
+                <input class="form-control" type="tel" id="f-phone" name="phone" placeholder="98XXXXXXXX" autocomplete="tel" required />
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-email">Email (optional)</label>
+              <input class="form-control" type="email" id="f-email" name="email" placeholder="you@example.com" autocomplete="email" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-interest">I'm interested in</label>
+              <select class="form-control" id="f-interest" name="interest">
+                <option value="" disabled selected>Choose a programme…</option>
+                <option>Gym &amp; Strength Training</option>
+                <option>CrossFit</option>
+                <option>Mixed Martial Arts</option>
+                <option>Taekwondo</option>
+                <option>Personal Training</option>
+                <option>Weight Loss Programme</option>
+                <option>All Access Membership</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-msg">Message (optional)</label>
+              <textarea class="form-control" id="f-msg" name="message" rows="3" placeholder="Tell us your goal or any questions…" style="resize:vertical;"></textarea>
+            </div>
+            <button type="submit" class="form-submit">Send Enquiry</button>
+          </form>
+          <div class="form-success-msg" id="form-success">
+            ✅ &nbsp; Received! We'll contact you within 24 hours.
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════ FOOTER ════════════════ -->
+  <footer>
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">Club <em>#360</em></div>
+        <div class="footer-copy" style="margin-top:6px;">Anna Nagar West Extension, Chennai 600101</div>
+      </div>
+      <div class="footer-copy">© 2025 Club #360 Fitness Studio. All rights reserved.</div>
+      <div class="footer-social">
+        <a class="social-btn" href="https://www.instagram.com/club360annanagarwest/" target="_blank" rel="noopener" aria-label="Instagram">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+        </a>
+        <a class="social-btn" href="https://www.facebook.com/club360fitness/" target="_blank" rel="noopener" aria-label="Facebook">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+        </a>
+        <a class="social-btn" href="tel:+914448588585" aria-label="Call us">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.6 1.18h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 6.29 6.29l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating WhatsApp -->
+  <a class="float-wa" href="https://wa.me/914448588585" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></svg>
+  </a>
+
+  <!-- ════════════════ SCRIPTS ════════════════ -->
+  <script>
+    /* ── Nav scroll state ── */
+    const nav = document.getElementById('nav');
+    window.addEventListener('scroll', () => {
+      nav.classList.toggle('scrolled', window.scrollY > 40);
+    }, { passive: true });
+
+    /* ── Hamburger / drawer ── */
+    const hamBtn = document.getElementById('ham-btn');
+    const drawer = document.getElementById('nav-drawer');
+    let drawerOpen = false;
+
+    function toggleDrawer(open) {
+      drawerOpen = open;
+      hamBtn.classList.toggle('open', open);
+      drawer.classList.toggle('open', open);
+      hamBtn.setAttribute('aria-expanded', String(open));
+      document.body.style.overflow = open ? 'hidden' : '';
+    }
+
+    hamBtn.addEventListener('click', () => toggleDrawer(!drawerOpen));
+    drawer.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => toggleDrawer(false));
+    });
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && drawerOpen) toggleDrawer(false);
+    });
+
+    /* ── Scroll reveal ── */
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          revealObserver.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+
+    /* ── Testimonial slider ── */
+    (function() {
+      const track = document.getElementById('testi-track');
+      const cards = track.querySelectorAll('.testi-card');
+      const dotsContainer = document.getElementById('slider-dots');
+      const prevBtn = document.getElementById('prev-btn');
+      const nextBtn = document.getElementById('next-btn');
+
+      let current = 0;
+      let perView = getPerView();
+      let total = Math.ceil(cards.length / perView);
+
+      function getPerView() {
+        if (window.innerWidth >= 900) return 3;
+        if (window.innerWidth >= 600) return 2;
+        return 1;
+      }
+
+      function buildDots() {
+        dotsContainer.innerHTML = '';
+        for (let i = 0; i < total; i++) {
+          const dot = document.createElement('button');
+          dot.className = 'slider-dot' + (i === current ? ' active' : '');
+          dot.setAttribute('aria-label', `Go to slide group ${i + 1}`);
+          dot.addEventListener('click', () => goTo(i));
+          dotsContainer.appendChild(dot);
+        }
+      }
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(idx, total - 1));
+        const cardW = cards[0].offsetWidth;
+        const gap = parseInt(getComputedStyle(track).gap) || 24;
+        const offset = current * perView * (cardW + gap);
+        track.style.transform = `translateX(-${offset}px)`;
+        dotsContainer.querySelectorAll('.slider-dot').forEach((d, i) => {
+          d.classList.toggle('active', i === current);
+        });
+      }
+
+      function prev() { goTo(current - 1 < 0 ? total - 1 : current - 1); }
+      function next() { goTo(current + 1 >= total ? 0 : current + 1); }
+
+      prevBtn.addEventListener('click', prev);
+      nextBtn.addEventListener('click', next);
+
+      /* Touch / swipe */
+      let touchStartX = 0;
+      track.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+      track.addEventListener('touchend', e => {
+        const diff = touchStartX - e.changedTouches[0].clientX;
+        if (Math.abs(diff) > 50) diff > 0 ? next() : prev();
+      }, { passive: true });
+
+      /* Recalculate on resize */
+      let resizeTimer;
+      window.addEventListener('resize', () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          perView = getPerView();
+          total = Math.ceil(cards.length / perView);
+          current = 0;
+          buildDots();
+          goTo(0);
+        }, 200);
+      });
+
+      buildDots();
+      goTo(0);
+    })();
+
+    /* ── Enquiry form ── */
+    document.getElementById('enquiry-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const name = this.querySelector('#f-name').value.trim();
+      const phone = this.querySelector('#f-phone').value.trim();
+      if (!name || !phone) {
+        alert('Please enter your name and phone number.');
+        return;
+      }
+      this.style.display = 'none';
+      const msg = document.getElementById('form-success');
+      msg.style.display = 'block';
+    });
+  </script>
+</body>
+</html>
+HTMLEOF
+echo "Done — $(wc -c < /mnt/user-data/outputs/index.html) bytes"
+Output
